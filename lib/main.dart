@@ -16,6 +16,9 @@ void main() async {
   // Initialize Dependency Injection
   await di.init();
 
+  // Initialize Router AFTER dependencies are ready
+  initRouter();
+
   runApp(const MyApp());
 }
 
