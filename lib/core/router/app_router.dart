@@ -10,33 +10,21 @@ import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/recipes/presentation/pages/recipe_list_page.dart';
 import '../../features/recipes/presentation/pages/recipe_detail_page.dart';
 
-class GoRouterRefreshStream extends ChangeNotifier {
-  GoRouterRefreshStream(Stream<dynamic> stream) {
-    notifyListeners();
-    _subscription = stream.asBroadcastStream().listen((_) => notifyListeners());
-  }
-
-  late final StreamSubscription _subscription;
-
-  @override
-  void dispose() {
-    _subscription.cancel();
-    super.dispose();
-  }
-}
-
 final goRouter = GoRouter(
   initialLocation: '/',
-  // refreshListenable: GoRouterRefreshStream(sl<AuthBloc>().stream),
+  // AuthBloc is a ChangeNotifier, so we can pass it directly
   refreshListenable: sl<AuthBloc>(),
   redirect: (context, state) {
     final authState = context.read<AuthBloc>().state;
     final isLoggingIn = state.matchedLocation == '/login';
 
-    if (authState is! AuthAuthenticated && !isLoggingIn) {
+    // 1. If we are not authenticated, we must be on the login page.
+    // We exclude AuthInitial/AuthLoading to allow the app to check status without redirecting.
+    if (authState is AuthUnauthenticated && !isLoggingIn) {
       return '/login';
     }
 
+    // 2. If we are authenticated, we should not be on the login page.
     if (authState is AuthAuthenticated && isLoggingIn) {
       return '/recipes';
     }
