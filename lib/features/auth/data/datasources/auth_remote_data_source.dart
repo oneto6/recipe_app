@@ -14,11 +14,19 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
 
   @override
   Future<Map<String, dynamic>> login(String username, String password) async {
-    throw UnimplementedError();
+    try {
+      return await client.login(username, password);
+    } on DioException catch (e) {
+      throw ServerException();
+    }
   }
 
   @override
   Future<Map<String, dynamic>> refreshToken(String refreshToken) async {
-    throw UnimplementedError();
+    try {
+      return await client.refreshToken(refreshToken);
+    } on DioException catch (e) {
+      throw ServerException();
+    }
   }
 }
