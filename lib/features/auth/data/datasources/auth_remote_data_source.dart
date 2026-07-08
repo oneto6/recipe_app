@@ -17,7 +17,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     try {
       return await client.login(username, password);
     } on DioException catch (e) {
-      throw ServerException();
+      throw ServerException(e.message ?? 'Unknown error');
     }
   }
 
@@ -26,7 +26,7 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
     try {
       return await client.refreshToken(refreshToken);
     } on DioException catch (e) {
-      throw ServerException();
+      throw ServerException(e.message ?? 'Unknown error');
     }
   }
 }
