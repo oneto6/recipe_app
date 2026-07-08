@@ -11,7 +11,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with ChangeNotifier {
     on<LoginEvent>(_onLogin);
     on<LogoutEvent>(_onLogout);
     on<CheckAuthStatusEvent>(_onCheckAuthStatus);
-    
+
     // Notify listeners whenever the state changes
     stream.listen((_) => notifyListeners());
   }
@@ -30,11 +30,14 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with ChangeNotifier {
     emit(AuthUnauthenticated());
   }
 
-  Future<void> _onCheckAuthStatus(CheckAuthStatusEvent event, Emitter<AuthState> emit) async {
+  Future<void> _onCheckAuthStatus(
+      CheckAuthStatusEvent event, Emitter<AuthState> emit) async {
     final result = await authRepository.isLoggedIn();
+    print('logged in: $result');
     result.fold(
       (failure) => emit(AuthUnauthenticated()),
-      (isLoggedIn) => emit(isLoggedIn ? AuthAuthenticated() : AuthUnauthenticated()),
+      (isLoggedIn) =>
+          emit(isLoggedIn ? AuthAuthenticated() : AuthUnauthenticated()),
     );
   }
 }
