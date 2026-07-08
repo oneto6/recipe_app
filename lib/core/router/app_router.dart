@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:recipe_app/injection_container.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/auth/presentation/bloc/auth_state.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
@@ -9,24 +11,27 @@ import '../../features/recipes/presentation/pages/recipe_detail_page.dart';
 
 late GoRouter goRouter;
 
-void initRouter(AuthBloc authBloc) {
+void goRouterInit(BuildContext context) {
   goRouter = GoRouter(
-    initialLocation: '/',
-    // AuthBloc is a ChangeNotifier, so we pass it directly as the listener
-    refreshListenable: authBloc,
+    refreshListenable: context.read<AuthBloc>(),
     redirect: (context, state) {
-      final authState = authBloc.state;
+      print('GoRouter Redirect');
+      final authState = sl<AuthBloc>().state;
       final isLoggingIn = state.matchedLocation == '/login';
       final isLoading = state.matchedLocation == '/loading';
+      print('Auth State: $authState');
 
+      // If we are still loading or initializing, redirect to loading page
       if (authState is AuthInitial || authState is AuthLoading) {
         return '/loading';
       }
 
+      // 1. If not authenticated, redirect to login (unless already there)
       if (authState is AuthUnauthenticated && !isLoggingIn) {
         return '/login';
       }
 
+      // 2. If authenticated, redirect to recipes (if on login page or loading page)
       if (authState is AuthAuthenticated && (isLoggingIn || isLoading)) {
         return '/recipes';
       }
