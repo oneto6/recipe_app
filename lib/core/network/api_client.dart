@@ -1,0 +1,43 @@
+import 'package:dio/dio.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+class ApiClient {
+  final Dio dio;
+  final FlutterSecureStorage secureStorage;
+
+  ApiClient({required this.dio, required this.secureStorage}) {
+    dio.options.baseUrl = 'https://dummyjson.com';
+    dio.interceptors.add(InterceptorsWrapper(
+      onRequest: (options, handler) async {
+        final token = await secureStorage.read(key: 'accessToken');
+        if (token != null) {
+          options.headers['Authorization'] = 'Bearer $token';
+        }
+        return handler.next(options);
+      },
+      onError: (DioException e, handler) async {
+        if (e.response?.statusCode == 401) {
+          // Attempt token refresh
+          final refreshToken = await secureStorage.read(key: 'refreshToken');
+          if (refreshToken != null) {
+            try {
+              final response = await dio.post('/auth/refresh', data: {'refreshToken': refreshToken});
+              final newAccessToken = response.data['accessToken'];
+              await secureStorage.write(key: 'accessToken', value: newAccessToken);
+              
+              // Retry original request
+              final opts = e.requestOptions;
+              opts.headers['Authorization'] = 'Bearer $newAccessToken';
+              final retryResponse = await dio.fetch(opts);
+              return handler.resolve(retryResponse);
+            } catch (refreshError) {
+              await secureStorage.deleteAll();
+              return handler.next(e);
+            }
+          }
+        }
+        return handler.next(e);
+      },
+    ));
+  }
+}
