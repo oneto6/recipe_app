@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -8,26 +6,12 @@ import '../../features/auth/presentation/bloc/auth_state.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/recipes/presentation/pages/recipe_list_page.dart';
 import '../../features/recipes/presentation/pages/recipe_detail_page.dart';
-import '../../../injection_container.dart';
-
-class GoRouterRefreshStream extends ChangeNotifier {
-  GoRouterRefreshStream(Stream<dynamic> stream) {
-    notifyListeners();
-    _subscription = stream.asBroadcastStream().listen((_) => notifyListeners());
-  }
-
-  late final StreamSubscription _subscription;
-
-  @override
-  void dispose() {
-    _subscription.cancel();
-    super.dispose();
-  }
-}
+import '../../injection_container.dart';
 
 final goRouter = GoRouter(
   initialLocation: '/',
-  refreshListenable: GoRouterRefreshStream(sl<AuthBloc>().stream),
+  // AuthBloc now acts as a Listenable (ChangeNotifier)
+  refreshListenable: sl<AuthBloc>(),
   redirect: (context, state) {
     final authState = context.read<AuthBloc>().state;
     final isLoggingIn = state.matchedLocation == '/login';
