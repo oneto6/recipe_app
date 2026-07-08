@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:recipe_app/injection_container.dart';
+import 'go_router_refresh_stream.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/auth/presentation/bloc/auth_state.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
@@ -13,10 +14,10 @@ import '../../features/recipes/presentation/pages/recipe_detail_page.dart';
 
 final goRouter = GoRouter(
   initialLocation: '/',
-  // AuthBloc is a ChangeNotifier, so we can pass it directly
-  refreshListenable: sl<AuthBloc>(),
+  // Use the stream to trigger refreshes
+  refreshListenable: GoRouterRefreshStream(sl<AuthBloc>().stream),
   redirect: (context, state) {
-    final authState = context.read<AuthBloc>().state;
+    final authState = sl<AuthBloc>().state;
     final isLoggingIn = state.matchedLocation == '/login';
     final isLoading = state.matchedLocation == '/loading';
 
