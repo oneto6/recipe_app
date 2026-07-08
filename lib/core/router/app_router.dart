@@ -1,7 +1,4 @@
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:recipe_app/injection_container.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/auth/presentation/bloc/auth_state.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
@@ -11,12 +8,12 @@ import '../../features/recipes/presentation/pages/recipe_detail_page.dart';
 
 late GoRouter goRouter;
 
-void goRouterInit(BuildContext context) {
+void initRouter(AuthBloc authBloc) {
   goRouter = GoRouter(
-    refreshListenable: context.read<AuthBloc>(),
+    refreshListenable: authBloc,
     redirect: (context, state) {
       print('GoRouter Redirect');
-      final authState = sl<AuthBloc>().state;
+      final authState = authBloc.state;
       final isLoggingIn = state.matchedLocation == '/login';
       final isLoading = state.matchedLocation == '/loading';
       print('Auth State: $authState');
