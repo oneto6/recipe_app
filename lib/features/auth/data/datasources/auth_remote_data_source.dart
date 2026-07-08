@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
-import '../../../core/error/exceptions.dart';
+import 'package:recipe_app/core/network/api_client.dart';
+import '../../../../core/error/exceptions.dart';
 
 abstract class AuthRemoteDataSource {
   Future<Map<String, dynamic>> login(String username, String password);
@@ -7,32 +8,17 @@ abstract class AuthRemoteDataSource {
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
-  final Dio dio;
+  final ApiClient client;
 
-  AuthRemoteDataSourceImpl({required this.dio});
+  AuthRemoteDataSourceImpl({required this.client});
 
   @override
   Future<Map<String, dynamic>> login(String username, String password) async {
-    try {
-      final response = await dio.post('/auth/login', data: {
-        'username': username,
-        'password': password,
-      });
-      return response.data;
-    } on DioException catch (e) {
-      throw ServerException(e.message ?? 'Login failed');
-    }
+    throw UnimplementedError();
   }
 
   @override
   Future<Map<String, dynamic>> refreshToken(String refreshToken) async {
-    try {
-      final response = await dio.post('/auth/refresh', data: {
-        'refreshToken': refreshToken,
-      });
-      return response.data;
-    } on DioException catch (e) {
-      throw ServerException(e.message ?? 'Token refresh failed');
-    }
+    throw UnimplementedError();
   }
 }
