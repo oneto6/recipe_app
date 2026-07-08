@@ -32,6 +32,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with ChangeNotifier {
 
   Future<void> _onCheckAuthStatus(
       CheckAuthStatusEvent event, Emitter<AuthState> emit) async {
+    emit(AuthLoading());
     final result = await authRepository.isLoggedIn();
     print('logged in: $result');
     result.fold(
