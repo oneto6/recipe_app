@@ -18,15 +18,15 @@ Future<void> init() async {
   sl.registerLazySingleton(() => ApiClient(dio: sl(), secureStorage: sl()));
 
   // Features - Auth
-  sl.registerSingleton<AuthRemoteDataSource>(
-      AuthRemoteDataSourceImpl(client: sl()));
-  sl.registerSingleton<AuthRepository>(AuthRepositoryImpl(
-    remoteDataSource: sl(),
-    secureStorage: sl(),
-  ));
+  sl.registerLazySingleton<AuthRemoteDataSource>(
+      () => AuthRemoteDataSourceImpl(client: sl()));
+  sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(
+        remoteDataSource: sl(),
+        secureStorage: sl(),
+      ));
 
   // Bloc
-  sl.registerSingleton(() => AuthBloc(authRepository: sl()));
+  sl.registerLazySingleton(() => AuthBloc(authRepository: sl()));
 
   // Features - Recipes (To be implemented)
 }
