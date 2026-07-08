@@ -17,15 +17,15 @@ final goRouter = GoRouter(
   redirect: (context, state) {
     final authState = context.read<AuthBloc>().state;
     final isLoggingIn = state.matchedLocation == '/login';
+    final isAuthenticated = authState is AuthAuthenticated;
 
-    // 1. If we are not authenticated, we must be on the login page.
-    // We exclude AuthInitial/AuthLoading to allow the app to check status without redirecting.
-    if (authState is AuthUnauthenticated && !isLoggingIn) {
+    // 1. If not authenticated, redirect to login (unless already there)
+    if (!isAuthenticated && !isLoggingIn) {
       return '/login';
     }
 
-    // 2. If we are authenticated, we should not be on the login page.
-    if (authState is AuthAuthenticated && isLoggingIn) {
+    // 2. If authenticated, redirect to recipes (if on login page)
+    if (isAuthenticated && isLoggingIn) {
       return '/recipes';
     }
 
