@@ -40,4 +40,9 @@ class ApiClient {
       },
     ));
   }
+
+  Future<Map<String, dynamic>> getRecipes() async {
+    final response = await dio.get('/recipes');
+    return response.data;
+  }
 }
