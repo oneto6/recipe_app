@@ -11,22 +11,22 @@ final sl = GetIt.instance;
 
 Future<void> init() async {
   // External
-  sl.registerLazySingleton(() => const FlutterSecureStorage());
-  sl.registerLazySingleton(() => Dio());
+  sl.registerSingleton(const FlutterSecureStorage());
+  sl.registerSingleton(Dio());
 
   // Core
-  sl.registerLazySingleton(() => ApiClient(dio: sl(), secureStorage: sl()));
+  sl.registerSingleton(ApiClient(dio: sl(), secureStorage: sl()));
 
   // Features - Auth
-  sl.registerLazySingleton<AuthRemoteDataSource>(
-      () => AuthRemoteDataSourceImpl(client: sl()));
-  sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(
-        remoteDataSource: sl(),
-        secureStorage: sl(),
-      ));
-
-  // Bloc
-  sl.registerLazySingleton(() => AuthBloc(authRepository: sl()));
+  // sl.registerSingleton<AuthRemoteDataSource>(
+  //     AuthRemoteDataSourceImpl(client: sl()));
+  // sl.registerSingleton<AuthRepository>(AuthRepositoryImpl(
+  //   remoteDataSource: sl(),
+  //   secureStorage: sl(),
+  // ));
+  //
+  // // Bloc
+  // sl.registerLazySingleton(() => AuthBloc(authRepository: sl()));
 
   // Features - Recipes (To be implemented)
 }
