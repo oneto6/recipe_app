@@ -26,7 +26,8 @@ Future<void> init() async {
       ));
 
   // Bloc
-  sl.registerFactory(() => AuthBloc(authRepository: sl()));
+  // Changed from registerFactory to registerLazySingleton to ensure the same instance is used
+  sl.registerLazySingleton(() => AuthBloc(authRepository: sl()));
 
   // Features - Recipes (To be implemented)
 }
