@@ -1,7 +1,3 @@
-import 'dart:async';
-
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:recipe_app/injection_container.dart';
 import 'go_router_refresh_stream.dart';
@@ -20,6 +16,7 @@ final goRouter = GoRouter(
     final authState = sl<AuthBloc>().state;
     final isLoggingIn = state.matchedLocation == '/login';
     final isLoading = state.matchedLocation == '/loading';
+    print(authState.toString());
 
     // If we are still loading or initializing, redirect to loading page
     if (authState is AuthInitial || authState is AuthLoading) {
