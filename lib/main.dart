@@ -8,17 +8,9 @@ import 'features/auth/presentation/bloc/auth_event.dart';
 import 'core/router/app_router.dart';
 
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  
-  // Initialize Hive
-  await Hive.initFlutter();
-  
-  // Initialize Dependency Injection
-  await di.init();
+  Hive.initFlutter();
 
-  // Initialize Router AFTER dependencies are ready
-  initRouter();
-
+  di.init();
   runApp(const MyApp());
 }
 
