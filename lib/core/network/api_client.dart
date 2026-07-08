@@ -21,10 +21,12 @@ class ApiClient {
           final refreshToken = await secureStorage.read(key: 'refreshToken');
           if (refreshToken != null) {
             try {
-              final response = await dio.post('/auth/refresh', data: {'refreshToken': refreshToken});
+              final response = await dio
+                  .post('/auth/refresh', data: {'refreshToken': refreshToken});
               final newAccessToken = response.data['accessToken'];
-              await secureStorage.write(key: 'accessToken', value: newAccessToken);
-              
+              await secureStorage.write(
+                  key: 'accessToken', value: newAccessToken);
+
               // Retry original request
               final opts = e.requestOptions;
               opts.headers['Authorization'] = 'Bearer $newAccessToken';
