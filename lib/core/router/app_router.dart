@@ -8,10 +8,10 @@ import '../../features/auth/presentation/pages/loading_page.dart';
 import '../../features/recipes/presentation/pages/recipe_list_page.dart';
 import '../../features/recipes/presentation/pages/recipe_detail_page.dart';
 
-late GoRouter goRouter;
+GoRouter? _goRouter;
 
-void initRouter() {
-  goRouter = GoRouter(
+GoRouter get goRouter {
+  _goRouter ??= GoRouter(
     initialLocation: '/',
     // Use the stream to trigger refreshes
     refreshListenable: GoRouterRefreshStream(sl<AuthBloc>().stream),
@@ -66,4 +66,5 @@ void initRouter() {
       ),
     ],
   );
+  return _goRouter!;
 }

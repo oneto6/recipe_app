@@ -11,11 +11,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
 
-  // Await the initialization of dependencies
-  await di.init();
-  
-  // Initialize the router after dependencies are ready
-  initRouter();
+  // Initialize dependencies
+  di.init();
   
   runApp(const MyApp());
 }
