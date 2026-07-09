@@ -19,9 +19,14 @@ class RecipeListPage extends StatelessWidget {
           builder: (context, state) {
             return switch (state) {
               RecipeListError(:final message) => Center(child: Text(message)),
-              RecipeListLoaded(:final recipes) => _buildRecipeList(recipes),
-              RecipeListInitial() => const SizedBox.shrink(),
-              RecipeListLoading() => const SizedBox.shrink(),
+              RecipeListLoaded(:final recipes) => RefreshIndicator(
+                  onRefresh: () async {
+                    context.read<RecipeListBloc>().add(FetchRecipesEvent());
+                  },
+                  child: _buildRecipeList(recipes),
+                ),
+              RecipeListInitial() => const Center(child: CircularProgressIndicator()),
+              RecipeListLoading() => const Center(child: CircularProgressIndicator()),
             };
           },
         ),
@@ -34,6 +39,7 @@ class RecipeListPage extends StatelessWidget {
       return const Center(child: Text('No recipes found'));
     }
     return ListView.builder(
+      physics: const AlwaysScrollableScrollPhysics(),
       itemCount: recipes.length,
       itemBuilder: (context, index) {
         final recipe = recipes[index];
