@@ -12,18 +12,18 @@ class RecipeDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => sl<RecipeDetailBloc>()..add(FetchRecipeDetailEvent(int.parse(id))),
+      create: (_) =>
+          sl<RecipeDetailBloc>()..add(FetchRecipeDetailEvent(int.parse(id))),
       child: Scaffold(
         appBar: AppBar(title: const Text('Recipe Details')),
         body: BlocBuilder<RecipeDetailBloc, RecipeDetailState>(
           builder: (context, state) {
             return switch (state) {
-              RecipeDetailLoading =>
-                const Center(child: CircularProgressIndicator()),
-              RecipeDetailLoaded(final recipe) =>
+              RecipeDetailLoaded(:final recipe) =>
                 _buildRecipeDetail(context, recipe),
-              RecipeDetailError(final message) => Center(child: Text(message)),
-              RecipeDetailInitial => const SizedBox.shrink(),
+              RecipeDetailError(:final message) => Center(child: Text(message)),
+              RecipeDetailInitial() => const SizedBox.shrink(),
+              RecipeDetailLoading() => const SizedBox.shrink(),
             };
           },
         ),
