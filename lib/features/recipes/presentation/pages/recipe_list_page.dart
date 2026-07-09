@@ -48,8 +48,8 @@ class RecipeListPage extends StatelessWidget {
         body: BlocBuilder<RecipeListBloc, RecipeListState>(
           builder: (context, state) {
             return switch (state) {
-              RecipeListError(:final message) => Center(child: Text(message)),
-              RecipeListLoaded(:final recipes) => RefreshIndicator(
+              RecipeListError(final message) => Center(child: Text(message)),
+              RecipeListLoaded(final recipes) => RefreshIndicator(
                   onRefresh: () async {
                     context
                         .read<RecipeListBloc>()
@@ -57,9 +57,9 @@ class RecipeListPage extends StatelessWidget {
                   },
                   child: _buildRecipeList(recipes),
                 ),
-              RecipeListInitial() =>
+              RecipeListInitial =>
                 const Center(child: CircularProgressIndicator()),
-              RecipeListLoading() =>
+              RecipeListLoading =>
                 const Center(child: CircularProgressIndicator()),
             };
           },
