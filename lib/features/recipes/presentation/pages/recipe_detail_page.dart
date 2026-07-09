@@ -5,15 +5,25 @@ import '../bloc/recipe_bloc.dart';
 import '../bloc/recipe_event.dart';
 import '../bloc/recipe_state.dart';
 
-class RecipeDetailPage extends StatelessWidget {
+class RecipeDetailPage extends StatefulWidget {
   final String id;
   const RecipeDetailPage({super.key, required this.id});
 
   @override
+  State<RecipeDetailPage> createState() => _RecipeDetailPageState();
+}
+
+class _RecipeDetailPageState extends State<RecipeDetailPage> {
+  @override
+  void initState() {
+    super.initState();
+    sl<RecipeBloc>().add(FetchRecipeDetailEvent(int.parse(widget.id)));
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) =>
-          sl<RecipeBloc>()..add(FetchRecipeDetailEvent(int.parse(id))),
+    return BlocProvider.value(
+      value: sl<RecipeBloc>(),
       child: Scaffold(
         appBar: AppBar(title: const Text('Recipe Details')),
         body: BlocBuilder<RecipeBloc, RecipeState>(
