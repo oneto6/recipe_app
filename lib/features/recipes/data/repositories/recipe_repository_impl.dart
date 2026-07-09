@@ -22,18 +22,24 @@ class RecipeRepositoryImpl implements RecipeRepository {
     String? tag,
     String? meal,
   }) async {
-    // Only use cache if no filters are applied
-    final bool isFiltering = query != null || sortBy != null || order != null || tag != null || meal != null;
+    // Check if any filters are applied
+    final bool isFiltering = query != null ||
+        sortBy != null ||
+        order != null ||
+        tag != null ||
+        meal != null;
 
+    // If no filters, we can try to return cached data immediately
     if (!isFiltering) {
       try {
         final localRecipes = await localDataSource.getLastRecipes();
         return Right(localRecipes);
       } on CacheException {
-        // Fall through to network fetch
+        // No cache available, proceed to fetch from network
       }
     }
 
+    // Fetch from network
     try {
       final remoteRecipes = await remoteDataSource.getRecipes(
         query: query,
@@ -42,13 +48,23 @@ class RecipeRepositoryImpl implements RecipeRepository {
         tag: tag,
         meal: meal,
       );
-      
+
+      // Only cache if it was a "simple" request (no filters)
       if (!isFiltering) {
         await localDataSource.cacheRecipes(remoteRecipes);
       }
-      
+
       return Right(remoteRecipes);
     } on ServerException catch (e) {
+      // If network fails, try to return cached data as a fallback
+      if (!isFiltering) {
+        try {
+          final localRecipes = await localDataSource.getLastRecipes();
+          return Right(localRecipes);
+        } on CacheException {
+          return Left(ServerFailure(e.toString()));
+        }
+      }
       return Left(ServerFailure(e.toString()));
     } catch (e) {
       return Left(ServerFailure(e.toString()));
