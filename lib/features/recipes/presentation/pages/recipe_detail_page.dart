@@ -12,14 +12,16 @@ class RecipeDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => sl<RecipeBloc>()..add(FetchRecipeDetailEvent(int.parse(id))),
+      create: (_) =>
+          sl<RecipeBloc>()..add(FetchRecipeDetailEvent(int.parse(id))),
       child: Scaffold(
         appBar: AppBar(title: const Text('Recipe Details')),
         body: BlocBuilder<RecipeBloc, RecipeState>(
           builder: (context, state) {
             return switch (state) {
-              RecipeLoading() => const Center(child: CircularProgressIndicator()),
-              RecipeDetailLoaded(final recipe) => SingleChildScrollView(
+              RecipeLoading() =>
+                const Center(child: CircularProgressIndicator()),
+              RecipeDetailLoaded(:final recipe) => SingleChildScrollView(
                   padding: const EdgeInsets.all(16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,9 +42,9 @@ class RecipeDetailPage extends StatelessWidget {
                     ],
                   ),
                 ),
-              RecipeError(final message) => Center(child: Text(message)),
+              RecipeError(:final message) => Center(child: Text(message)),
               RecipeInitial() => const SizedBox.shrink(),
-              RecipeLoaded(final recipes) => const SizedBox.shrink(),
+              RecipeLoaded() => const SizedBox.shrink(),
             };
           },
         ),
