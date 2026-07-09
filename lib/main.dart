@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:recipe_app/features/auth/presentation/bloc/auth_state.dart';
 import 'injection_container.dart' as di;
 import 'injection_container.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
@@ -14,8 +13,11 @@ void main() async {
 
   await di.init();
 
-  // Initialize the router here, before runApp
+  // Initialize the router with the AuthBloc instance
   initRouter(sl<AuthBloc>());
+
+  // Trigger the initial auth check
+  sl<AuthBloc>().add(CheckAuthStatusEvent());
 
   runApp(const MyApp());
 }
@@ -25,22 +27,16 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder(
-        bloc: sl<AuthBloc>()..add(CheckAuthStatusEvent()),
-        builder: (context, s) {
-          return BlocConsumer<AuthBloc, AuthState>(
-            builder: (context, state) {
-              return MaterialApp.router(
-                title: 'Recipe App',
-                theme: ThemeData(
-                  primarySwatch: Colors.blue,
-                  useMaterial3: true,
-                ),
-                routerConfig: goRouter,
-              );
-            },
-            listener: (BuildContext context, AuthState state) {},
-          );
-        });
+    return BlocProvider.value(
+      value: sl<AuthBloc>(),
+      child: MaterialApp.router(
+        title: 'Recipe App',
+        theme: ThemeData(
+          primarySwatch: Colors.blue,
+          useMaterial3: true,
+        ),
+        routerConfig: goRouter,
+      ),
+    );
   }
 }
