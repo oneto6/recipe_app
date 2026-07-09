@@ -25,8 +25,10 @@ class RecipeListPage extends StatelessWidget {
                   },
                   child: _buildRecipeList(recipes),
                 ),
-              RecipeListInitial() => const Center(child: CircularProgressIndicator()),
-              RecipeListLoading() => const Center(child: CircularProgressIndicator()),
+              RecipeListInitial() =>
+                const Center(child: CircularProgressIndicator()),
+              RecipeListLoading() =>
+                const Center(child: CircularProgressIndicator()),
             };
           },
         ),
@@ -53,7 +55,7 @@ class RecipeListPage extends StatelessWidget {
           title: Text(
             recipe['name'],
             style: const TextStyle(
-              fontWeight: FontWeight.bold,
+              // fontWeight: FontWeight.bold,
               fontSize: 16,
             ),
           ),
