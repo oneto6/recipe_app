@@ -1,40 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:recipe_app/injection_container.dart';
-import '../bloc/recipe_bloc.dart';
-import '../bloc/recipe_event.dart';
-import '../bloc/recipe_state.dart';
+import '../bloc/recipe_detail_bloc.dart';
+import '../bloc/recipe_detail_event.dart';
+import '../bloc/recipe_detail_state.dart';
 
-class RecipeDetailPage extends StatefulWidget {
+class RecipeDetailPage extends StatelessWidget {
   final String id;
   const RecipeDetailPage({super.key, required this.id});
 
   @override
-  State<RecipeDetailPage> createState() => _RecipeDetailPageState();
-}
-
-class _RecipeDetailPageState extends State<RecipeDetailPage> {
-  @override
-  void initState() {
-    super.initState();
-    sl<RecipeBloc>().add(FetchRecipeDetailEvent(int.parse(widget.id)));
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return BlocProvider.value(
-      value: sl<RecipeBloc>(),
+    return BlocProvider(
+      create: (_) => sl<RecipeDetailBloc>()..add(FetchRecipeDetailEvent(int.parse(id))),
       child: Scaffold(
         appBar: AppBar(title: const Text('Recipe Details')),
-        body: BlocBuilder<RecipeBloc, RecipeState>(
+        body: BlocBuilder<RecipeDetailBloc, RecipeDetailState>(
           builder: (context, state) {
             return switch (state) {
+              RecipeDetailLoading() =>
+                const Center(child: CircularProgressIndicator()),
               RecipeDetailLoaded(:final recipe) =>
                 _buildRecipeDetail(context, recipe),
-              RecipeError(:final message) => Center(child: Text(message)),
-              RecipeLoaded() => const SizedBox.shrink(),
-              RecipeInitial() => const SizedBox.shrink(),
-              RecipeLoading() => const SizedBox.shrink(),
+              RecipeDetailError(:final message) => Center(child: Text(message)),
+              RecipeDetailInitial() => const SizedBox.shrink(),
             };
           },
         ),
