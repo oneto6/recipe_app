@@ -28,13 +28,18 @@ class RecipeListPage extends StatelessWidget {
                 icon: const Icon(Icons.sort),
                 onSelected: (value) {
                   final parts = value.split(':');
-                  context.read<RecipeListBloc>().add(FetchRecipesEvent(sortBy: parts[0], order: parts[1]));
+                  context.read<RecipeListBloc>().add(
+                      FetchRecipesEvent(sortBy: parts[0], order: parts[1]));
                 },
                 itemBuilder: (context) => [
-                  const PopupMenuItem(value: 'name:asc', child: Text('Name (A-Z)')),
-                  const PopupMenuItem(value: 'name:desc', child: Text('Name (Z-A)')),
-                  const PopupMenuItem(value: 'rating:desc', child: Text('Rating (High-Low)')),
-                  const PopupMenuItem(value: 'rating:asc', child: Text('Rating (Low-High)')),
+                  const PopupMenuItem(
+                      value: 'name:asc', child: Text('Name (A-Z)')),
+                  const PopupMenuItem(
+                      value: 'name:desc', child: Text('Name (Z-A)')),
+                  const PopupMenuItem(
+                      value: 'rating:desc', child: Text('Rating (High-Low)')),
+                  const PopupMenuItem(
+                      value: 'rating:asc', child: Text('Rating (Low-High)')),
                 ],
               );
             }),
@@ -46,7 +51,9 @@ class RecipeListPage extends StatelessWidget {
               RecipeListError(:final message) => Center(child: Text(message)),
               RecipeListLoaded(:final recipes) => RefreshIndicator(
                   onRefresh: () async {
-                    context.read<RecipeListBloc>().add(const FetchRecipesEvent());
+                    context
+                        .read<RecipeListBloc>()
+                        .add(const FetchRecipesEvent());
                   },
                   child: _buildRecipeList(recipes),
                 ),
@@ -78,7 +85,8 @@ class RecipeListPage extends StatelessWidget {
           ),
           TextButton(
             onPressed: () {
-              context.read<RecipeListBloc>().add(FetchRecipesEvent(query: controller.text));
+              sl<RecipeListBloc>()
+                  .add(FetchRecipesEvent(query: controller.text));
               Navigator.pop(context);
             },
             child: const Text('Search'),
