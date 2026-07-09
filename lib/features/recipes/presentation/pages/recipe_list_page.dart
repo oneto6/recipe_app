@@ -20,12 +20,11 @@ class RecipeListPage extends StatelessWidget {
             return switch (state) {
               RecipeLoading() =>
                 const Center(child: CircularProgressIndicator()),
-              RecipeError(final message) =>
-                Center(child: Text(message)),
-              RecipeLoaded(final recipes) => _buildRecipeList(recipes),
+              RecipeError(:final message) => Center(child: Text(message)),
+              RecipeLoaded(:final recipes) => _buildRecipeList(recipes),
               // Explicitly handle remaining states
               RecipeInitial() => const SizedBox.shrink(),
-              RecipeDetailLoaded(final recipe) => const SizedBox.shrink(),
+              RecipeDetailLoaded() => const SizedBox.shrink(),
             };
           },
         ),
@@ -44,7 +43,7 @@ class RecipeListPage extends StatelessWidget {
         return ListTile(
           title: Text(recipe['name']),
           subtitle: Text(recipe['cuisine']),
-          onTap: () => context.go('/recipes/${recipe['id']}'),
+          onTap: () => context.push('/recipes/${recipe['id']}'),
         );
       },
     );
