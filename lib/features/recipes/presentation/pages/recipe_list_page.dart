@@ -18,8 +18,10 @@ class RecipeListPage extends StatelessWidget {
         body: BlocBuilder<RecipeBloc, RecipeState>(
           builder: (context, state) {
             return switch (state) {
-              RecipeLoading() => const Center(child: CircularProgressIndicator()),
-              RecipeError(message: final message) => Center(child: Text(message)),
+              RecipeLoading() =>
+                const Center(child: CircularProgressIndicator()),
+              RecipeError(message: final message) =>
+                Center(child: Text(message)),
               RecipeLoaded(recipes: final recipes) => recipes.isEmpty
                   ? const Center(child: Text('No recipes found'))
                   : ListView.builder(
@@ -33,7 +35,9 @@ class RecipeListPage extends StatelessWidget {
                         );
                       },
                     ),
-              _ => const SizedBox.shrink(),
+              // Explicitly handle remaining states
+              RecipeInitial() => const SizedBox.shrink(),
+              RecipeDetailLoaded() => const SizedBox.shrink(),
             };
           },
         ),
