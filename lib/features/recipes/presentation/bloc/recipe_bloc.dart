@@ -8,6 +8,7 @@ class RecipeBloc extends Bloc<RecipeEvent, RecipeState> {
 
   RecipeBloc({required this.repository}) : super(RecipeInitial()) {
     on<FetchRecipesEvent>(_onFetchRecipes);
+    on<FetchRecipeDetailEvent>(_onFetchRecipeDetail);
   }
 
   Future<void> _onFetchRecipes(FetchRecipesEvent event, Emitter<RecipeState> emit) async {
@@ -16,6 +17,15 @@ class RecipeBloc extends Bloc<RecipeEvent, RecipeState> {
     result.fold(
       (failure) => emit(RecipeError(failure.message)),
       (data) => emit(RecipeLoaded(data['recipes'] as List<dynamic>)),
+    );
+  }
+
+  Future<void> _onFetchRecipeDetail(FetchRecipeDetailEvent event, Emitter<RecipeState> emit) async {
+    emit(RecipeLoading());
+    final result = await repository.getRecipe(event.id);
+    result.fold(
+      (failure) => emit(RecipeError(failure.message)),
+      (data) => emit(RecipeDetailLoaded(data)),
     );
   }
 }

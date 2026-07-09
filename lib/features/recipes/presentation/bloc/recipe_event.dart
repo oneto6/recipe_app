@@ -8,3 +8,11 @@ abstract class RecipeEvent extends Equatable {
 }
 
 class FetchRecipesEvent extends RecipeEvent {}
+
+class FetchRecipeDetailEvent extends RecipeEvent {
+  final int id;
+  const FetchRecipeDetailEvent(this.id);
+
+  @override
+  List<Object> get props => [id];
+}

@@ -19,6 +19,14 @@ class RecipeLoaded extends RecipeState {
   List<Object> get props => [recipes];
 }
 
+class RecipeDetailLoaded extends RecipeState {
+  final Map<String, dynamic> recipe;
+  const RecipeDetailLoaded(this.recipe);
+
+  @override
+  List<Object> get props => [recipe];
+}
+
 class RecipeError extends RecipeState {
   final String message;
   const RecipeError(this.message);
