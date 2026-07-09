@@ -12,16 +12,38 @@ class RecipeListPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (_) => sl<RecipeListBloc>()..add(FetchRecipesEvent()),
+      create: (_) => sl<RecipeListBloc>()..add(const FetchRecipesEvent()),
       child: Scaffold(
-        appBar: AppBar(title: const Text('Recipes')),
+        appBar: AppBar(
+          title: const Text('Recipes'),
+          actions: [
+            Builder(builder: (context) {
+              return IconButton(
+                icon: const Icon(Icons.search),
+                onPressed: () => _showSearchDialog(context),
+              );
+            }),
+            Builder(builder: (context) {
+              return PopupMenuButton<String>(
+                icon: const Icon(Icons.sort),
+                onSelected: (value) {
+                  context.read<RecipeListBloc>().add(FetchRecipesEvent(sortBy: 'name', order: value));
+                },
+                itemBuilder: (context) => [
+                  const PopupMenuItem(value: 'asc', child: Text('Name (A-Z)')),
+                  const PopupMenuItem(value: 'desc', child: Text('Name (Z-A)')),
+                ],
+              );
+            }),
+          ],
+        ),
         body: BlocBuilder<RecipeListBloc, RecipeListState>(
           builder: (context, state) {
             return switch (state) {
               RecipeListError(:final message) => Center(child: Text(message)),
               RecipeListLoaded(:final recipes) => RefreshIndicator(
                   onRefresh: () async {
-                    context.read<RecipeListBloc>().add(FetchRecipesEvent());
+                    context.read<RecipeListBloc>().add(const FetchRecipesEvent());
                   },
                   child: _buildRecipeList(recipes),
                 ),
@@ -32,6 +54,33 @@ class RecipeListPage extends StatelessWidget {
             };
           },
         ),
+      ),
+    );
+  }
+
+  void _showSearchDialog(BuildContext context) {
+    final controller = TextEditingController();
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Search Recipes'),
+        content: TextField(
+          controller: controller,
+          decoration: const InputDecoration(hintText: 'Enter keyword'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () {
+              context.read<RecipeListBloc>().add(FetchRecipesEvent(query: controller.text));
+              Navigator.pop(context);
+            },
+            child: const Text('Search'),
+          ),
+        ],
       ),
     );
   }
@@ -56,7 +105,7 @@ class RecipeListPage extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 76),
+                    color: Colors.black.withValues(alpha: 0.2),
                     blurRadius: 4,
                     offset: const Offset(0, 2),
                   ),
