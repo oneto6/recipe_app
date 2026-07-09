@@ -17,24 +17,24 @@ class RecipeListPage extends StatelessWidget {
         appBar: AppBar(title: const Text('Recipes')),
         body: BlocBuilder<RecipeBloc, RecipeState>(
           builder: (context, state) {
-            if (state is RecipeLoading) {
-              return const Center(child: CircularProgressIndicator());
-            } else if (state is RecipeLoaded) {
-              return ListView.builder(
-                itemCount: state.recipes.length,
-                itemBuilder: (context, index) {
-                  final recipe = state.recipes[index];
-                  return ListTile(
-                    title: Text(recipe['name']),
-                    subtitle: Text(recipe['cuisine']),
-                    onTap: () => context.go('/recipes/${recipe['id']}'),
-                  );
-                },
-              );
-            } else if (state is RecipeError) {
-              return Center(child: Text(state.message));
-            }
-            return const SizedBox.shrink();
+            return switch (state) {
+              RecipeLoading() => const Center(child: CircularProgressIndicator()),
+              RecipeError(message: final message) => Center(child: Text(message)),
+              RecipeLoaded(recipes: final recipes) => recipes.isEmpty
+                  ? const Center(child: Text('No recipes found'))
+                  : ListView.builder(
+                      itemCount: recipes.length,
+                      itemBuilder: (context, index) {
+                        final recipe = recipes[index];
+                        return ListTile(
+                          title: Text(recipe['name']),
+                          subtitle: Text(recipe['cuisine']),
+                          onTap: () => context.go('/recipes/${recipe['id']}'),
+                        );
+                      },
+                    ),
+              _ => const SizedBox.shrink(),
+            };
           },
         ),
       ),
