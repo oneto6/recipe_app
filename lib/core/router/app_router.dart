@@ -23,8 +23,8 @@ void initRouter(AuthBloc authBloc) {
         return '/loading';
       }
 
-      // 1. If not authenticated, redirect to login (unless already there)
-      if (authState is AuthUnauthenticated && !isLoggingIn) {
+      // 1. If not authenticated (or error), redirect to login (unless already there)
+      if ((authState is AuthUnauthenticated || authState is AuthError) && !isLoggingIn) {
         return '/login';
       }
 
