@@ -52,6 +52,10 @@ class RecipeDetailPage extends StatelessWidget {
           floating: false,
           pinned: true,
           flexibleSpace: FlexibleSpaceBar(
+            title: Text(
+              recipe['name'],
+              style: TextStyle(color: Theme.of(context).colorScheme.surface),
+            ),
             background: Stack(
               fit: StackFit.expand,
               children: [
@@ -81,10 +85,6 @@ class RecipeDetailPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  recipe['name'],
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
                 const SizedBox(height: 16),
                 // Card 1: Metadata
                 Card(
@@ -137,7 +137,8 @@ class RecipeDetailPage extends StatelessWidget {
                             .entries
                             .map((entry) => Padding(
                                   padding: const EdgeInsets.only(bottom: 8.0),
-                                  child: Text('${entry.key + 1}. ${entry.value}'),
+                                  child:
+                                      Text('${entry.key + 1}. ${entry.value}'),
                                 )),
                       ],
                     ),
