@@ -58,7 +58,7 @@ class RecipeListPage extends StatelessWidget {
               fontSize: 16,
             ),
           ),
-          subtitle: Text('${recipe['cuisine']} • ⭐ ${recipe['rating']}'),
+          subtitle: Text('⭐ ${recipe['rating']} • ${recipe['cuisine']}'),
           onTap: () => context.push('/recipes/${recipe['id']}'),
         );
       },
