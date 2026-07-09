@@ -15,7 +15,6 @@ class RecipeDetailPage extends StatelessWidget {
       create: (_) =>
           sl<RecipeDetailBloc>()..add(FetchRecipeDetailEvent(int.parse(id))),
       child: Scaffold(
-        appBar: AppBar(title: const Text('Recipe Details')),
         body: BlocBuilder<RecipeDetailBloc, RecipeDetailState>(
           builder: (context, state) {
             return switch (state) {
@@ -33,37 +32,76 @@ class RecipeDetailPage extends StatelessWidget {
   }
 
   Widget _buildRecipeDetail(BuildContext context, Map<String, dynamic> recipe) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Image.network(recipe['image']),
-          const SizedBox(height: 16),
-          Text(recipe['name'],
-              style: Theme.of(context).textTheme.headlineMedium),
-          const SizedBox(height: 8),
-          Text('Cuisine: ${recipe['cuisine']}'),
-          const SizedBox(height: 8),
-          Text('Difficulty: ${recipe['difficulty']}'),
-          const SizedBox(height: 8),
-          Text('Prep Time: ${recipe['prepTimeMinutes']} mins'),
-          const SizedBox(height: 8),
-          Text('Cook Time: ${recipe['cookTimeMinutes']} mins'),
-          const SizedBox(height: 16),
-          Text('Ingredients:', style: Theme.of(context).textTheme.titleLarge),
-          ...List<String>.from(recipe['ingredients']).map((i) => Text('• $i')),
-          const SizedBox(height: 16),
-          Text('Instructions:', style: Theme.of(context).textTheme.titleLarge),
-          ...List<String>.from(recipe['instructions'])
-              .asMap()
-              .entries
-              .map((entry) => Padding(
-                    padding: const EdgeInsets.only(bottom: 8.0),
-                    child: Text('${entry.key + 1}. ${entry.value}'),
-                  )),
-        ],
-      ),
+    return CustomScrollView(
+      slivers: [
+        SliverAppBar(
+          expandedHeight: 250.0,
+          floating: false,
+          pinned: true,
+          flexibleSpace: FlexibleSpaceBar(
+            title: Text(
+              recipe['name'],
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            background: Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.network(
+                  recipe['image'],
+                  fit: BoxFit.cover,
+                ),
+                Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.transparent,
+                        Colors.black.withValues(alpha: 0.7),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Cuisine: ${recipe['cuisine']}'),
+                const SizedBox(height: 8),
+                Text('Difficulty: ${recipe['difficulty']}'),
+                const SizedBox(height: 8),
+                Text('Prep Time: ${recipe['prepTimeMinutes']} mins'),
+                const SizedBox(height: 8),
+                Text('Cook Time: ${recipe['cookTimeMinutes']} mins'),
+                const SizedBox(height: 16),
+                Text('Ingredients:',
+                    style: Theme.of(context).textTheme.titleLarge),
+                ...List<String>.from(recipe['ingredients'])
+                    .map((i) => Text('• $i')),
+                const SizedBox(height: 16),
+                Text('Instructions:',
+                    style: Theme.of(context).textTheme.titleLarge),
+                ...List<String>.from(recipe['instructions'])
+                    .asMap()
+                    .entries
+                    .map((entry) => Padding(
+                          padding: const EdgeInsets.only(bottom: 8.0),
+                          child: Text('${entry.key + 1}. ${entry.value}'),
+                        )),
+              ],
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
