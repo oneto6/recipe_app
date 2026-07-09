@@ -18,12 +18,12 @@ class RecipeDetailPage extends StatelessWidget {
         body: BlocBuilder<RecipeDetailBloc, RecipeDetailState>(
           builder: (context, state) {
             return switch (state) {
-              RecipeDetailLoading() =>
+              RecipeDetailLoading =>
                 const Center(child: CircularProgressIndicator()),
-              RecipeDetailLoaded(:final recipe) =>
+              RecipeDetailLoaded(final recipe) =>
                 _buildRecipeDetail(context, recipe),
-              RecipeDetailError(:final message) => Center(child: Text(message)),
-              RecipeDetailInitial() => const SizedBox.shrink(),
+              RecipeDetailError(final message) => Center(child: Text(message)),
+              RecipeDetailInitial => const SizedBox.shrink(),
             };
           },
         ),
