@@ -44,6 +44,12 @@ class RecipeListPage extends StatelessWidget {
       itemBuilder: (context, index) {
         final recipe = recipes[index];
         return ListTile(
+          leading: Image.network(
+            recipe['image'],
+            width: 50,
+            height: 50,
+            fit: BoxFit.cover,
+          ),
           title: Text(recipe['name']),
           subtitle: Text(recipe['cuisine']),
           onTap: () => context.push('/recipes/${recipe['id']}'),
