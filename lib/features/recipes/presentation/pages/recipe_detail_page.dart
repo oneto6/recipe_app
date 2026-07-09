@@ -31,11 +31,11 @@ class _RecipeDetailPageState extends State<RecipeDetailPage> {
             return switch (state) {
               RecipeLoading() =>
                 const Center(child: CircularProgressIndicator()),
-              RecipeDetailLoaded(:final recipe) =>
+              RecipeDetailLoaded(final recipe) =>
                 _buildRecipeDetail(context, recipe),
-              RecipeError(:final message) => Center(child: Text(message)),
+              RecipeError(final message) => Center(child: Text(message)),
               RecipeInitial() => const SizedBox.shrink(),
-              RecipeLoaded() => const SizedBox.shrink(),
+              RecipeLoaded(_) => const SizedBox.shrink(),
             };
           },
         ),
