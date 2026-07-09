@@ -70,7 +70,8 @@ class ApiClient {
   }
 
   // Recipes API
-  Future<Map<String, dynamic>> getRecipes({int limit = 30, int skip = 0, String? sortBy, String? order}) async {
+  Future<Map<String, dynamic>> getRecipes(
+      {int limit = 30, int skip = 0, String? sortBy, String? order}) async {
     final response = await dio.get('/recipes', queryParameters: {
       'limit': limit,
       'skip': skip,
@@ -82,41 +83,6 @@ class ApiClient {
 
   Future<Map<String, dynamic>> getRecipe(int id) async {
     final response = await dio.get('/recipes/$id');
-    return response.data;
-  }
-
-  Future<Map<String, dynamic>> searchRecipes(String query) async {
-    final response = await dio.get('/recipes/search', queryParameters: {'q': query});
-    return response.data;
-  }
-
-  Future<List<dynamic>> getRecipeTags() async {
-    final response = await dio.get('/recipes/tags');
-    return response.data;
-  }
-
-  Future<Map<String, dynamic>> getRecipesByTag(String tag) async {
-    final response = await dio.get('/recipes/tag/$tag');
-    return response.data;
-  }
-
-  Future<Map<String, dynamic>> getRecipesByMeal(String meal) async {
-    final response = await dio.get('/recipes/meal-type/$meal');
-    return response.data;
-  }
-
-  Future<Map<String, dynamic>> addRecipe(Map<String, dynamic> data) async {
-    final response = await dio.post('/recipes/add', data: data);
-    return response.data;
-  }
-
-  Future<Map<String, dynamic>> updateRecipe(int id, Map<String, dynamic> data) async {
-    final response = await dio.put('/recipes/$id', data: data);
-    return response.data;
-  }
-
-  Future<Map<String, dynamic>> deleteRecipe(int id) async {
-    final response = await dio.delete('/recipes/$id');
     return response.data;
   }
 }
