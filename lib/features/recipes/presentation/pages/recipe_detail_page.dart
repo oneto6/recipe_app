@@ -29,13 +29,12 @@ class _RecipeDetailPageState extends State<RecipeDetailPage> {
         body: BlocBuilder<RecipeBloc, RecipeState>(
           builder: (context, state) {
             return switch (state) {
-              RecipeLoading =>
-                const Center(child: CircularProgressIndicator()),
-              RecipeDetailLoaded(final recipe) =>
+              RecipeDetailLoaded(:final recipe) =>
                 _buildRecipeDetail(context, recipe),
-              RecipeError(final message) => Center(child: Text(message)),
-              RecipeInitial => const SizedBox.shrink(),
-              RecipeLoaded(_) => const SizedBox.shrink(),
+              RecipeError(:final message) => Center(child: Text(message)),
+              RecipeLoaded() => const SizedBox.shrink(),
+              RecipeInitial() => const SizedBox.shrink(),
+              RecipeLoading() => const SizedBox.shrink(),
             };
           },
         ),
