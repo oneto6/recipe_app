@@ -22,19 +22,7 @@ class RecipeListPage extends StatelessWidget {
                 const Center(child: CircularProgressIndicator()),
               RecipeError(message: final message) =>
                 Center(child: Text(message)),
-              RecipeLoaded(recipes: final recipes) => recipes.isEmpty
-                  ? const Center(child: Text('No recipes found'))
-                  : ListView.builder(
-                      itemCount: recipes.length,
-                      itemBuilder: (context, index) {
-                        final recipe = recipes[index];
-                        return ListTile(
-                          title: Text(recipe['name']),
-                          subtitle: Text(recipe['cuisine']),
-                          onTap: () => context.go('/recipes/${recipe['id']}'),
-                        );
-                      },
-                    ),
+              RecipeLoaded(recipes: final recipes) => _buildRecipeList(recipes),
               // Explicitly handle remaining states
               RecipeInitial() => const SizedBox.shrink(),
               RecipeDetailLoaded() => const SizedBox.shrink(),
@@ -42,6 +30,23 @@ class RecipeListPage extends StatelessWidget {
           },
         ),
       ),
+    );
+  }
+
+  Widget _buildRecipeList(List<dynamic> recipes) {
+    if (recipes.isEmpty) {
+      return const Center(child: Text('No recipes found'));
+    }
+    return ListView.builder(
+      itemCount: recipes.length,
+      itemBuilder: (context, index) {
+        final recipe = recipes[index];
+        return ListTile(
+          title: Text(recipe['name']),
+          subtitle: Text(recipe['cuisine']),
+          onTap: () => context.go('/recipes/${recipe['id']}'),
+        );
+      },
     );
   }
 }
