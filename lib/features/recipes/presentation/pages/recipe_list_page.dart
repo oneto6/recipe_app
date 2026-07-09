@@ -51,11 +51,14 @@ class RecipeListPage extends StatelessWidget {
           key: ValueKey(recipe['id']),
           margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           child: ListTile(
-            trailing: Image.network(
-              recipe['image'],
-              width: 50,
-              height: 50,
-              fit: BoxFit.cover,
+            trailing: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.network(
+                recipe['image'],
+                width: 50,
+                height: 50,
+                fit: BoxFit.cover,
+              ),
             ),
             title: Text(
               recipe['name'],
