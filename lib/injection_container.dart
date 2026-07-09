@@ -38,10 +38,10 @@ Future<void> init() async {
   // Features - Recipes
   sl.registerSingleton<RecipeRemoteDataSource>(
       RecipeRemoteDataSourceImpl(client: sl()));
-  
+
   sl.registerSingleton<RecipeRepository>(
-      RecipeRepositoryImpl(remoteDataSource: sl()));
-      
+      RecipeRepositoryImpl(remoteDataSource: sl(), localDataSource: sl()));
+
   // Register separate Blocs
   sl.registerFactory(() => RecipeListBloc(repository: sl()));
   sl.registerFactory(() => RecipeDetailBloc(repository: sl()));
