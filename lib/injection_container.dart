@@ -6,6 +6,10 @@ import 'features/auth/data/datasources/auth_remote_data_source.dart';
 import 'features/auth/data/repositories/auth_repository_impl.dart';
 import 'features/auth/domain/repositories/auth_repository.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
+import 'features/recipes/data/datasources/recipe_remote_data_source.dart';
+import 'features/recipes/data/repositories/recipe_repository_impl.dart';
+import 'features/recipes/domain/repositories/recipe_repository.dart';
+import 'features/recipes/presentation/bloc/recipe_bloc.dart';
 
 final sl = GetIt.instance;
 
@@ -30,5 +34,12 @@ Future<void> init() async {
   // Bloc
   sl.registerLazySingleton(() => AuthBloc(authRepository: sl()));
 
-  // Features - Recipes (To be implemented)
+  // Features - Recipes
+  sl.registerSingleton<RecipeRemoteDataSource>(
+      RecipeRemoteDataSourceImpl(client: sl()));
+  
+  sl.registerSingleton<RecipeRepository>(
+      RecipeRepositoryImpl(remoteDataSource: sl()));
+      
+  sl.registerLazySingleton(() => RecipeBloc(repository: sl()));
 }
