@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-abstract class RecipeState extends Equatable {
+sealed class RecipeState extends Equatable {
   const RecipeState();
 
   @override
