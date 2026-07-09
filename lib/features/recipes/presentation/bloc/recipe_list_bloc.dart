@@ -12,7 +12,13 @@ class RecipeListBloc extends Bloc<RecipeListEvent, RecipeListState> {
 
   Future<void> _onFetchRecipes(FetchRecipesEvent event, Emitter<RecipeListState> emit) async {
     emit(RecipeListLoading());
-    final result = await repository.getRecipes();
+    final result = await repository.getRecipes(
+      query: event.query,
+      sortBy: event.sortBy,
+      order: event.order,
+      tag: event.tag,
+      meal: event.meal,
+    );
     result.fold(
       (failure) => emit(RecipeListError(failure.message)),
       (data) => emit(RecipeListLoaded(data['recipes'] as List<dynamic>)),

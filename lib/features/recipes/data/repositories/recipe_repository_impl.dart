@@ -10,9 +10,21 @@ class RecipeRepositoryImpl implements RecipeRepository {
   RecipeRepositoryImpl({required this.remoteDataSource});
 
   @override
-  Future<Either<Failure, Map<String, dynamic>>> getRecipes() async {
+  Future<Either<Failure, Map<String, dynamic>>> getRecipes({
+    String? query,
+    String? sortBy,
+    String? order,
+    String? tag,
+    String? meal,
+  }) async {
     try {
-      final result = await remoteDataSource.getRecipes();
+      final result = await remoteDataSource.getRecipes(
+        query: query,
+        sortBy: sortBy,
+        order: order,
+        tag: tag,
+        meal: meal,
+      );
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(e.toString()));
