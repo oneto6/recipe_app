@@ -83,7 +83,11 @@ class _LoginPageState extends State<LoginPage> {
                         return const CircularProgressIndicator();
                       }
                       return ElevatedButton(
-                        style: ButtonStyle(),
+                        style: ElevatedButton.styleFrom(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                        ),
                         onPressed: _submit,
                         child: const Text('Login'),
                       );
