@@ -87,4 +87,10 @@ class ApiClient {
     final response = await dio.get('/recipes/$id');
     return response.data;
   }
+
+  Future<dynamic> searchRecipes(String query) async {}
+
+  Future<dynamic> getRecipesByTag(String tag) async {}
+
+  Future<dynamic> getRecipesByMeal(String meal) async {}
 }
