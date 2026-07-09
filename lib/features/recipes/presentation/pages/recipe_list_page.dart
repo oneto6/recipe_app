@@ -41,11 +41,13 @@ class RecipeListPage extends StatelessWidget {
       return const Center(child: Text('No recipes found'));
     }
     return ListView.builder(
+      key: const PageStorageKey('recipe_list'),
       physics: const AlwaysScrollableScrollPhysics(),
       itemCount: recipes.length,
       itemBuilder: (context, index) {
         final recipe = recipes[index];
         return ListTile(
+          key: ValueKey(recipe['id']),
           trailing: Image.network(
             recipe['image'],
             width: 50,
