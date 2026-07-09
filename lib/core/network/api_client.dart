@@ -7,8 +7,7 @@ class ApiClient {
 
   ApiClient({required this.dio, required this.secureStorage}) {
     dio.options.baseUrl = 'https://dummyjson.com';
-    
-    // Add logger for HTTP requests
+
     dio.interceptors.add(LogInterceptor(
       request: true,
       requestHeader: true,
