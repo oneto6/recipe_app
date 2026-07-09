@@ -27,11 +27,14 @@ class RecipeListPage extends StatelessWidget {
               return PopupMenuButton<String>(
                 icon: const Icon(Icons.sort),
                 onSelected: (value) {
-                  context.read<RecipeListBloc>().add(FetchRecipesEvent(sortBy: 'name', order: value));
+                  final parts = value.split(':');
+                  context.read<RecipeListBloc>().add(FetchRecipesEvent(sortBy: parts[0], order: parts[1]));
                 },
                 itemBuilder: (context) => [
-                  const PopupMenuItem(value: 'asc', child: Text('Name (A-Z)')),
-                  const PopupMenuItem(value: 'desc', child: Text('Name (Z-A)')),
+                  const PopupMenuItem(value: 'name:asc', child: Text('Name (A-Z)')),
+                  const PopupMenuItem(value: 'name:desc', child: Text('Name (Z-A)')),
+                  const PopupMenuItem(value: 'rating:desc', child: Text('Rating (High-Low)')),
+                  const PopupMenuItem(value: 'rating:asc', child: Text('Rating (Low-High)')),
                 ],
               );
             }),
