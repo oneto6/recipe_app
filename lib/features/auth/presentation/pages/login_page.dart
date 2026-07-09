@@ -53,6 +53,7 @@ class _LoginPageState extends State<LoginPage> {
               key: _formKey,
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   TextFormField(
                     controller: _usernameController,
@@ -82,6 +83,7 @@ class _LoginPageState extends State<LoginPage> {
                         return const CircularProgressIndicator();
                       }
                       return ElevatedButton(
+                        style: ButtonStyle(),
                         onPressed: _submit,
                         child: const Text('Login'),
                       );
