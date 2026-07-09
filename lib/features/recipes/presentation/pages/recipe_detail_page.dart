@@ -18,11 +18,11 @@ class RecipeDetailPage extends StatelessWidget {
         body: BlocBuilder<RecipeDetailBloc, RecipeDetailState>(
           builder: (context, state) {
             return switch (state) {
-              RecipeDetailLoaded(final recipe) =>
+              RecipeDetailLoaded(:final recipe) =>
                 _buildRecipeDetail(context, recipe),
-              RecipeDetailError(final message) => Center(child: Text(message)),
-              RecipeDetailInitial => const SizedBox.shrink(),
-              RecipeDetailLoading =>
+              RecipeDetailError(:final message) => Center(child: Text(message)),
+              RecipeDetailInitial() => const SizedBox.shrink(),
+              RecipeDetailLoading() =>
                 const Center(child: CircularProgressIndicator()),
             };
           },
@@ -35,17 +35,30 @@ class RecipeDetailPage extends StatelessWidget {
     return CustomScrollView(
       slivers: [
         SliverAppBar(
+          leading: Padding(
+            padding: const EdgeInsets.all(8),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.onSurface,
+                shape: BoxShape.circle,
+              ),
+              child: IconButton(
+                icon: const Icon(Icons.arrow_back, color: Colors.white),
+                onPressed: () => Navigator.of(context).maybePop(),
+              ),
+            ),
+          ),
           expandedHeight: 250.0,
           floating: false,
           pinned: true,
           flexibleSpace: FlexibleSpaceBar(
-            title: Text(
-              recipe['name'],
-              style: const TextStyle(
-                color: Colors.white,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
+            // title: Text(
+            //   recipe['name'],
+            //   style: const TextStyle(
+            //     color: Colors.white,
+            //     fontWeight: FontWeight.bold,
+            //   ),
+            // ),
             background: Stack(
               fit: StackFit.expand,
               children: [
@@ -75,6 +88,14 @@ class RecipeDetailPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Text(
+                  recipe['name'],
+                  style: Theme.of(context).textTheme.titleLarge,
+                  // style: const TextStyle(
+                  //   // color: Colors.white,
+                  //   fontWeight: FontWeight.bold,
+                  // ),
+                ),
                 Text('Cuisine: ${recipe['cuisine']}'),
                 const SizedBox(height: 8),
                 Text('Difficulty: ${recipe['difficulty']}'),
