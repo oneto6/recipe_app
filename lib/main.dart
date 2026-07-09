@@ -6,6 +6,7 @@ import 'injection_container.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'features/auth/presentation/bloc/auth_event.dart';
 import 'core/router/app_router.dart';
+import 'features/auth/presentation/pages/login_page.dart'; // Import to access snackbarKey
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -30,6 +31,7 @@ class MyApp extends StatelessWidget {
     return BlocProvider.value(
       value: sl<AuthBloc>(),
       child: MaterialApp.router(
+        scaffoldMessengerKey: snackbarKey, // Add this
         title: 'Recipe App',
         theme: ThemeData(
           primarySwatch: Colors.blue,

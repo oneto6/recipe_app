@@ -4,6 +4,9 @@ import '../bloc/auth_bloc.dart';
 import '../bloc/auth_event.dart';
 import '../bloc/auth_state.dart';
 
+// Global key to show snackbars from anywhere
+final GlobalKey<ScaffoldMessengerState> snackbarKey = GlobalKey<ScaffoldMessengerState>();
+
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
@@ -41,8 +44,9 @@ class _LoginPageState extends State<LoginPage> {
       body: BlocListener<AuthBloc, AuthState>(
         listener: (context, state) {
           if (state is AuthError) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text("incorrect password")),
+            // Use the global key to show the snackbar
+            snackbarKey.currentState?.showSnackBar(
+              SnackBar(content: Text(state.message)),
             );
           }
         },
