@@ -19,11 +19,11 @@ class RecipeDetailPage extends StatelessWidget {
         body: BlocBuilder<RecipeDetailBloc, RecipeDetailState>(
           builder: (context, state) {
             return switch (state) {
-              RecipeDetailLoaded(:final recipe) =>
+              RecipeDetailLoaded(final recipe) =>
                 _buildRecipeDetail(context, recipe),
-              RecipeDetailError(:final message) => Center(child: Text(message)),
+              RecipeDetailError(final message) => Center(child: Text(message)),
               RecipeDetailInitial() => const SizedBox.shrink(),
-              RecipeDetailLoading() => const SizedBox.shrink(),
+              RecipeDetailLoading() => const Center(child: CircularProgressIndicator()),
             };
           },
         ),
@@ -45,9 +45,22 @@ class RecipeDetailPage extends StatelessWidget {
           Text('Cuisine: ${recipe['cuisine']}'),
           const SizedBox(height: 8),
           Text('Difficulty: ${recipe['difficulty']}'),
+          const SizedBox(height: 8),
+          Text('Prep Time: ${recipe['prepTimeMinutes']} mins'),
+          const SizedBox(height: 8),
+          Text('Cook Time: ${recipe['cookTimeMinutes']} mins'),
           const SizedBox(height: 16),
           Text('Ingredients:', style: Theme.of(context).textTheme.titleLarge),
           ...List<String>.from(recipe['ingredients']).map((i) => Text('• $i')),
+          const SizedBox(height: 16),
+          Text('Instructions:', style: Theme.of(context).textTheme.titleLarge),
+          ...List<String>.from(recipe['instructions'])
+              .asMap()
+              .entries
+              .map((entry) => Padding(
+                    padding: const EdgeInsets.only(bottom: 8.0),
+                    child: Text('${entry.key + 1}. ${entry.value}'),
+                  )),
         ],
       ),
     );
