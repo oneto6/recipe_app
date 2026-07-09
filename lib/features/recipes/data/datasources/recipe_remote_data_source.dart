@@ -1,4 +1,4 @@
-import '../../../core/network/api_client.dart';
+import 'package:recipe_app/core/network/api_client.dart';
 
 abstract class RecipeRemoteDataSource {
   Future<Map<String, dynamic>> getRecipes();
