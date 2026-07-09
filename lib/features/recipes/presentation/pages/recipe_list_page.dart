@@ -47,6 +47,7 @@ class RecipeListPage extends StatelessWidget {
       itemBuilder: (context, index) {
         final recipe = recipes[index];
         return Card(
+          shadowColor: Colors.transparent,
           key: ValueKey(recipe['id']),
           margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
           child: ListTile(
