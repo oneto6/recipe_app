@@ -93,13 +93,13 @@ class RecipeDetailPage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Cuisine: ${recipe['cuisine']}'),
+                        Text('Cuisine:   ${recipe['cuisine']}'),
                         const SizedBox(height: 8),
                         Text('Difficulty: ${recipe['difficulty']}'),
                         const SizedBox(height: 8),
-                        Text('Prep Time: ${recipe['prepTimeMinutes']} mins'),
+                        Text('Prep Time:  ${recipe['prepTimeMinutes']} mins'),
                         const SizedBox(height: 8),
-                        Text('Cook Time: ${recipe['cookTimeMinutes']} mins'),
+                        Text('Cook Time:  ${recipe['cookTimeMinutes']} mins'),
                       ],
                     ),
                   ),
@@ -112,7 +112,7 @@ class RecipeDetailPage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Ingredients:',
+                        Text('Ingredients',
                             style: Theme.of(context).textTheme.titleLarge),
                         const SizedBox(height: 8),
                         ...List<String>.from(recipe['ingredients'])
@@ -129,7 +129,7 @@ class RecipeDetailPage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Instructions:',
+                        Text('Instructions',
                             style: Theme.of(context).textTheme.titleLarge),
                         const SizedBox(height: 8),
                         ...List<String>.from(recipe['instructions'])
