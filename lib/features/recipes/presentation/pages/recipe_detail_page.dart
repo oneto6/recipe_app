@@ -88,6 +88,7 @@ class RecipeDetailPage extends StatelessWidget {
                 const SizedBox(height: 16),
                 // Card 1: Metadata
                 Card(
+                  margin: EdgeInsets.zero,
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: Table(
@@ -128,9 +129,10 @@ class RecipeDetailPage extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 4),
                 // Card 2: Ingredients
                 Card(
+                  margin: EdgeInsets.zero,
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: Column(
@@ -145,9 +147,10 @@ class RecipeDetailPage extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 4),
                 // Card 3: Instructions
                 Card(
+                  margin: EdgeInsets.zero,
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: Column(
