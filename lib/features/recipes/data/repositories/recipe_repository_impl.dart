@@ -73,11 +73,29 @@ class RecipeRepositoryImpl implements RecipeRepository {
 
   @override
   Future<Either<Failure, Map<String, dynamic>>> getRecipe(int id) async {
+    // Try to get from cache first
     try {
-      final result = await remoteDataSource.getRecipe(id);
-      return Right(result);
+      final localRecipe = await localDataSource.getRecipeDetail(id);
+      return Right(localRecipe);
+    } on CacheException {
+      // No cache available, proceed to fetch from network
+    }
+
+    try {
+      final remoteRecipe = await remoteDataSource.getRecipe(id);
+      
+      // Cache the result
+      await localDataSource.cacheRecipeDetail(id, remoteRecipe);
+      
+      return Right(remoteRecipe);
     } on ServerException catch (e) {
-      return Left(ServerFailure(e.toString()));
+      // If network fails, try to return cached data as a fallback
+      try {
+        final localRecipe = await localDataSource.getRecipeDetail(id);
+        return Right(localRecipe);
+      } on CacheException {
+        return Left(ServerFailure(e.toString()));
+      }
     } catch (e) {
       return Left(ServerFailure(e.toString()));
     }
