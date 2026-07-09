@@ -90,16 +90,40 @@ class RecipeDetailPage extends StatelessWidget {
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    child: Table(
+                      columnWidths: const {
+                        0: FixedColumnWidth(100),
+                        1: FlexColumnWidth(),
+                      },
                       children: [
-                        Text('Cuisine:   ${recipe['cuisine']}'),
-                        const SizedBox(height: 8),
-                        Text('Difficulty: ${recipe['difficulty']}'),
-                        const SizedBox(height: 8),
-                        Text('Prep Time:  ${recipe['prepTimeMinutes']} mins'),
-                        const SizedBox(height: 8),
-                        Text('Cook Time:  ${recipe['cookTimeMinutes']} mins'),
+                        TableRow(children: [
+                          const Text('Cuisine:'),
+                          Text(recipe['cuisine']),
+                        ]),
+                        const TableRow(children: [
+                          SizedBox(height: 8),
+                          SizedBox(height: 8)
+                        ]),
+                        TableRow(children: [
+                          const Text('Difficulty:'),
+                          Text(recipe['difficulty']),
+                        ]),
+                        const TableRow(children: [
+                          SizedBox(height: 8),
+                          SizedBox(height: 8)
+                        ]),
+                        TableRow(children: [
+                          const Text('Prep Time:'),
+                          Text('${recipe['prepTimeMinutes']} mins'),
+                        ]),
+                        const TableRow(children: [
+                          SizedBox(height: 8),
+                          SizedBox(height: 8)
+                        ]),
+                        TableRow(children: [
+                          const Text('Cook Time:'),
+                          Text('${recipe['cookTimeMinutes']} mins'),
+                        ]),
                       ],
                     ),
                   ),
