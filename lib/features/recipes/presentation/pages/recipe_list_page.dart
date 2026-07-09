@@ -46,18 +46,11 @@ class RecipeListPage extends StatelessWidget {
       itemBuilder: (context, index) {
         final recipe = recipes[index];
         return ListTile(
-          trailing: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('⭐ ${recipe['rating']}'),
-              const SizedBox(width: 8),
-              Image.network(
-                recipe['image'],
-                width: 50,
-                height: 50,
-                fit: BoxFit.cover,
-              ),
-            ],
+          trailing: Image.network(
+            recipe['image'],
+            width: 50,
+            height: 50,
+            fit: BoxFit.cover,
           ),
           title: Text(
             recipe['name'],
