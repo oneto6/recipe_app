@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 class ApiClient {
@@ -15,6 +16,7 @@ class ApiClient {
       responseHeader: true,
       responseBody: true,
       error: true,
+      logPrint: (object) => debugPrint(object.toString()),
     ));
 
     dio.interceptors.add(InterceptorsWrapper(
