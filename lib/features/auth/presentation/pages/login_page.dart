@@ -82,14 +82,17 @@ class _LoginPageState extends State<LoginPage> {
                       if (state is AuthLoading) {
                         return const CircularProgressIndicator();
                       }
-                      return ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(4),
+                      return SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(4),
+                            ),
                           ),
+                          onPressed: _submit,
+                          child: const Text('Login'),
                         ),
-                        onPressed: _submit,
-                        child: const Text('Login'),
                       );
                     },
                   ),
