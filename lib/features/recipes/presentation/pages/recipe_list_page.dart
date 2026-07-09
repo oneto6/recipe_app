@@ -20,12 +20,12 @@ class RecipeListPage extends StatelessWidget {
             return switch (state) {
               RecipeLoading() =>
                 const Center(child: CircularProgressIndicator()),
-              RecipeError(message: final message) =>
+              RecipeError(final message) =>
                 Center(child: Text(message)),
-              RecipeLoaded(recipes: final recipes) => _buildRecipeList(recipes),
+              RecipeLoaded(final recipes) => _buildRecipeList(recipes),
               // Explicitly handle remaining states
               RecipeInitial() => const SizedBox.shrink(),
-              RecipeDetailLoaded() => const SizedBox.shrink(),
+              RecipeDetailLoaded(final recipe) => const SizedBox.shrink(),
             };
           },
         ),
