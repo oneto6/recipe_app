@@ -20,7 +20,7 @@ Future<void> init() async {
   // Features - Auth
   sl.registerSingleton<AuthRemoteDataSource>(
       AuthRemoteDataSourceImpl(client: sl()));
-  
+
   sl.registerSingleton<AuthRepository>(AuthRepositoryImpl(
     remoteDataSource: sl(),
     secureStorage: sl(),
