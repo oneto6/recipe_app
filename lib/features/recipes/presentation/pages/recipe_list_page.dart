@@ -1,24 +1,18 @@
- import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
- import 'package:go_router/go_router.dart';
+import 'package:go_router/go_router.dart';
 import 'package:recipe_app/injection_container.dart';
 import '../bloc/recipe_bloc.dart';
 import '../bloc/recipe_event.dart';
 import '../bloc/recipe_state.dart';
 
- class RecipeListPage extends StatelessWidget {
-   const RecipeListPage({super.key});
+class RecipeListPage extends StatelessWidget {
+  const RecipeListPage({super.key});
 
-   @override
-   Widget build(BuildContext context) {
+  @override
+  Widget build(BuildContext context) {
     return BlocProvider(
       create: (_) => sl<RecipeBloc>()..add(FetchRecipesEvent()),
-      child: Scaffold(
-        appBar: AppBar(title: const Text('Recipes')),
-        body: BlocBuilder<RecipeBloc, RecipeState>(
-          builder: (context, state) {
-            if (state is RecipeLoading) {
-      create: (_) => sl<RecipeBloc>()..add(FetchRecipesEvent()) ,
       child: Scaffold(
         appBar: AppBar(title: const Text('Recipes')),
         body: BlocBuilder<RecipeBloc, RecipeState>(
@@ -42,9 +36,8 @@ import '../bloc/recipe_state.dart';
             }
             return const SizedBox.shrink();
           },
-         ),
-       );
-     );
-   }
- }))
-   }}
+        ),
+      ),
+    );
+  }
+}
