@@ -70,28 +70,36 @@ class RecipeListPage extends StatelessWidget {
 
   void _showSearchDialog(BuildContext context) {
     final controller = TextEditingController();
+    // Capture the bloc instance from the current context
+    final bloc = context.read<RecipeListBloc>();
+    
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Search Recipes'),
-        content: TextField(
-          controller: controller,
-          decoration: const InputDecoration(hintText: 'Enter keyword'),
+      builder: (context) => BlocProvider.value(
+        value: bloc,
+        child: AlertDialog(
+          title: const Text('Search Recipes'),
+          content: TextField(
+            controller: controller,
+            decoration: const InputDecoration(hintText: 'Enter keyword'),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancel'),
+            ),
+            Builder(builder: (context) {
+              return TextButton(
+                onPressed: () {
+                  context.read<RecipeListBloc>()
+                      .add(FetchRecipesEvent(query: controller.text));
+                  Navigator.pop(context);
+                },
+                child: const Text('Search'),
+              );
+            }),
+          ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          TextButton(
-            onPressed: () {
-              sl<RecipeListBloc>()
-                  .add(FetchRecipesEvent(query: controller.text));
-              Navigator.pop(context);
-            },
-            child: const Text('Search'),
-          ),
-        ],
       ),
     );
   }
