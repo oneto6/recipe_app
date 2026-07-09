@@ -89,7 +89,8 @@ class ApiClient {
   }
 
   Future<Map<String, dynamic>> searchRecipes(String query) async {
-    final response = await dio.get('/recipes/search', queryParameters: {'q': query});
+    final response =
+        await dio.get('/recipes/search', queryParameters: {'q': query});
     return response.data;
   }
 

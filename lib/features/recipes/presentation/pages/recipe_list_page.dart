@@ -48,7 +48,8 @@ class RecipeListPage extends StatelessWidget {
         body: BlocBuilder<RecipeListBloc, RecipeListState>(
           builder: (context, state) {
             return switch (state) {
-              RecipeListError(:final message) => Center(child: Text(message)),
+              RecipeListError() => Center(
+                  child: Text("something went wrong, please try again later")),
               RecipeListLoaded(:final recipes) => RefreshIndicator(
                   onRefresh: () async {
                     context

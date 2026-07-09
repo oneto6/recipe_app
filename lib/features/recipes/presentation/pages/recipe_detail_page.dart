@@ -20,7 +20,12 @@ class RecipeDetailPage extends StatelessWidget {
             return switch (state) {
               RecipeDetailLoaded(:final recipe) =>
                 _buildRecipeDetail(context, recipe),
-              RecipeDetailError(:final message) => Center(child: Text(message)),
+              RecipeDetailError() => Scaffold(
+                  appBar: AppBar(),
+                  body: Center(
+                      child: Text(
+                          "Something Went Wrong, Please try again later ")),
+                ),
               RecipeDetailInitial() => const SizedBox.shrink(),
               RecipeDetailLoading() =>
                 const Center(child: CircularProgressIndicator()),
@@ -60,6 +65,15 @@ class RecipeDetailPage extends StatelessWidget {
               fit: StackFit.expand,
               children: [
                 Image.network(
+                  errorBuilder: (_, __, ___) => Container(
+                    width: double.infinity,
+                    height: double.infinity,
+                    decoration: BoxDecoration(
+                      border: Border.all(color: Colors.grey),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: const Center(child: Icon(Icons.error)),
+                  ),
                   recipe['image'],
                   fit: BoxFit.cover,
                 ),

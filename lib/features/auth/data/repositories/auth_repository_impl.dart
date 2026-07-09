@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:recipe_app/core/network/api_client.dart';
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/error/failures.dart';
 import '../../domain/repositories/auth_repository.dart';
@@ -12,14 +13,18 @@ class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl({
     required this.remoteDataSource,
     required this.secureStorage,
+    required ApiClient client,
   });
 
   @override
-  Future<Either<Failure, Map<String, dynamic>>> login(String username, String password) async {
+  Future<Either<Failure, Map<String, dynamic>>> login(
+      String username, String password) async {
     try {
       final result = await remoteDataSource.login(username, password);
-      await secureStorage.write(key: 'accessToken', value: result['accessToken']);
-      await secureStorage.write(key: 'refreshToken', value: result['refreshToken']);
+      await secureStorage.write(
+          key: 'accessToken', value: result['accessToken']);
+      await secureStorage.write(
+          key: 'refreshToken', value: result['refreshToken']);
       return Right(result);
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message));
