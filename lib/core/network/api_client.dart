@@ -88,9 +88,18 @@ class ApiClient {
     return response.data;
   }
 
-  Future<dynamic> searchRecipes(String query) async {}
+  Future<Map<String, dynamic>> searchRecipes(String query) async {
+    final response = await dio.get('/recipes/search', queryParameters: {'q': query});
+    return response.data;
+  }
 
-  Future<dynamic> getRecipesByTag(String tag) async {}
+  Future<Map<String, dynamic>> getRecipesByTag(String tag) async {
+    final response = await dio.get('/recipes/tag/$tag');
+    return response.data;
+  }
 
-  Future<dynamic> getRecipesByMeal(String meal) async {}
+  Future<Map<String, dynamic>> getRecipesByMeal(String meal) async {
+    final response = await dio.get('/recipes/meal-type/$meal');
+    return response.data;
+  }
 }
